@@ -1,0 +1,106 @@
+{
+  "name": "jsonl-formatter",
+  "displayName": "JSONL Formatter",
+  "description": "JSONL formatter for VS Code and Cursor with Outline tree navigation and record preview.",
+  "version": "0.1.0",
+  "publisher": "yczhang1028",
+  "icon": "media/jsonl_list.png",
+  "license": "MIT",
+  "engines": {
+    "vscode": "^1.90.0"
+  },
+  "categories": [
+    "Formatters"
+  ],
+  "keywords": [
+    "jsonl",
+    "json lines",
+    "ndjson",
+    "jsonl formatter",
+    "ndjson formatter",
+    "json",
+    "formatter",
+    "outline",
+    "preview",
+    "cursor",
+    "vscode"
+  ],
+  "files": [
+    "out",
+    "media",
+    "language-configuration.json",
+    "package.json",
+    "README.md",
+    "CHANGELOG.md",
+    "LICENSE"
+  ],
+  "main": "./out/extension.js",
+  "contributes": {
+    "commands": [
+      {
+        "command": "jsonlFormatter.previewCurrentRecord",
+        "title": "JSONL Formatter: Preview Current Record"
+      }
+    ],
+    "languages": [
+      {
+        "id": "jsonl",
+        "aliases": [
+          "JSONL",
+          "jsonl",
+          "NDJSON"
+        ],
+        "extensions": [
+          ".jsonl",
+          ".ndjson"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "menus": {
+      "editor/context": [
+        {
+          "command": "jsonlFormatter.previewCurrentRecord",
+          "when": "resourceLangId == jsonl",
+          "group": "navigation"
+        }
+      ]
+    },
+    "configuration": {
+      "title": "JSONL Formatter",
+      "properties": {
+        "jsonlFormatter.outputMode": {
+          "type": "string",
+          "enum": [
+            "compact",
+            "pretty"
+          ],
+          "default": "compact",
+          "markdownDescription": "Formatting mode. `compact` keeps valid one-record-per-line JSONL. `pretty` expands each record into a readable JSON block and may no longer be strict JSONL. For day-to-day inspection, prefer the preview command instead of rewriting the file."
+        },
+        "jsonlFormatter.indentSize": {
+          "type": "number",
+          "minimum": 1,
+          "default": 2,
+          "markdownDescription": "Indent size used for `pretty` output mode."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "clean": "node -e \"const fs=require('fs'); fs.rmSync('out',{recursive:true,force:true});\"",
+    "build": "npm run clean && npm run compile",
+    "compile": "tsc -p ./",
+    "watch": "tsc -watch -p ./",
+    "vscode:prepublish": "npm run build",
+    "package:vsix": "vsce package",
+    "publish:openvsx": "ovsx publish"
+  },
+  "devDependencies": {
+    "@types/node": "*",
+    "@types/vscode": "*",
+    "@vscode/vsce": "^3.7.1",
+    "ovsx": "*",
+    "typescript": "*"
+  }
+}
